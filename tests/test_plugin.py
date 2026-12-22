@@ -2,14 +2,12 @@
 import json
 import socketserver
 import threading
-import wave
 
 import pytest
 from ovos_plugin_manager.utils.audio import AudioData
 
-from ovos_plugin_wyoming.client import WyomingError, describe, for_language, models, voices
-from ovos_plugin_wyoming.stt import WyomingSTT
-from ovos_plugin_wyoming.tts import WyomingTTS
+from ovos_stt_plugin_wyoming.client import WyomingError, describe, for_language, models, voices
+from ovos_stt_plugin_wyoming import WyomingSTT
 
 INFO = {"asr": [{"name": "faster-whisper", "models": [{"name": "small-int8", "installed": True, "languages": ["da", "en"]}]}],
         "tts": [{"name": "piper", "voices": [{"name": "en_GB-alba-medium", "languages": ["en_GB"]},
@@ -80,31 +78,11 @@ def test_it_hears(server):
     assert ("transcribe", {"language": "da"}) in server.seen
 
 
-@pytest.mark.parametrize("config,asked,voice", [
-    ({}, {}, "da_DK-talesyntese-medium"),
-    ({"voice": "da_DK-other"}, {}, "da_DK-other"),
-    ({"voice": "da_DK-other"}, {"lang": "en-US"}, "en_US-lessac-medium"),
-    ({"voice": "da_DK-other"}, {"voice": "da_DK-third"}, "da_DK-third"),
-    ({}, {"lang": "de-DE"}, None),
-])
-def test_it_speaks(server, tmp_path, config, asked, voice):
-    wav = tmp_path / "said.wav"
-    WyomingTTS(at(server, **config)).get_tts("tænd lyset", str(wav), **asked)
-    with wave.open(str(wav)) as w:
-        assert (w.getframerate(), w.getnframes()) == (22050, 150)
-    said = [d for k, d in server.seen if k == "synthesize"][0]
-    assert said == {"text": "tænd lyset", **({"voice": {"name": voice}} if voice else {})}
-
-
-def test_what_went_wrong_is_said(server, tmp_path):
-    with pytest.raises(WyomingError, match="no such voice"):
-        WyomingTTS(at(server, voice="x")).get_tts("fail", str(tmp_path / "x.wav"))
+def test_what_went_wrong_is_said():
     with pytest.raises(WyomingError, match="no Wyoming server"):
         describe("127.0.0.1", 9)
 
 
-def test_openvoiceos_finds_them():
+def test_openvoiceos_finds_it():
     from ovos_plugin_manager.stt import find_stt_plugins
-    from ovos_plugin_manager.tts import find_tts_plugins
     assert find_stt_plugins()["ovos-stt-plugin-wyoming"] is WyomingSTT
-    assert find_tts_plugins()["ovos-tts-plugin-wyoming"] is WyomingTTS

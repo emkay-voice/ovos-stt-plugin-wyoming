@@ -1,5 +1,7 @@
 """A Wyoming server, asked over a plain socket. Standard library only.
 
+The same file is in ovos-tts-plugin-wyoming.
+
 Wyoming (https://github.com/OHF-Voice/wyoming) is how Home Assistant's speech
 apps are talked to: one line of JSON for each event, then its data and its
 payload, if the line gives their lengths.
