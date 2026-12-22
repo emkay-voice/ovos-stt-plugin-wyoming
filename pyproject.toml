@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-plugin-wyoming"
+version = "0.1.0a1"
+description = "Home Assistant's Whisper and Piper, and any other Wyoming server, as speech recognition and voice for OpenVoiceOS. Made for Emkay."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "plugin", "stt", "tts", "wyoming", "whisper", "piper", "home-assistant", "emkay"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "ovos-plugin-manager>=1.0.0",
+    "ovos-utils>=0.2.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-plugin-wyoming"
+Issues = "https://github.com/emkay-voice/ovos-plugin-wyoming/issues"
+Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-plugin-wyoming/main/icon.png"
+
+[project.entry-points."opm.stt"]
+ovos-stt-plugin-wyoming = "ovos_plugin_wyoming.stt:WyomingSTT"
+
+[project.entry-points."opm.tts"]
+ovos-tts-plugin-wyoming = "ovos_plugin_wyoming.tts:WyomingTTS"
+
+[tool.setuptools]
+packages = ["ovos_plugin_wyoming"]
