@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-stt-plugin-wyoming"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Speech recognition from any Wyoming server, such as Home Assistant's Whisper. Made for Emkay, works on any OpenVoiceOS"
 readme = "README.md"
 license = {text = "Apache-2.0"}
