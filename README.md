@@ -11,18 +11,8 @@ model of its own.
 pip install --pre ovos-stt-plugin-wyoming
 ```
 
-```json
-"stt": {
-  "module": "ovos-stt-plugin-wyoming",
-  "ovos-stt-plugin-wyoming": {"host": "192.168.1.10", "port": 10300}
-}
-```
-
-| | |
-|---|---|
-| `host`, `port` | where the server is. Whisper is usually on 10300 |
-| `model` | one of the server's models, when it has more than one |
-| `timeout` | seconds to wait for an answer (30) |
+Then tell OpenVoiceOS to use it, and where the server is, in the control panel or
+[in a file](#without-the-control-panel).
 
 **Home Assistant's own app** keeps its port closed to the network. Open it under
 the app's *Configuration → Network*. Another app in the same Home Assistant
@@ -34,6 +24,33 @@ For the other way – OpenVoiceOS' speech in Home Assistant – see
 [wyoming-ovos-stt](https://github.com/OpenVoiceOS/wyoming-ovos-stt).
 
 Made for [Emkay Home](https://github.com/emkay-voice/emkay-home), and works on any OVOS.
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/mycroft.conf`, under `stt` → `ovos-stt-plugin-wyoming`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `host` | `"127.0.0.1"` | Where the server is |
+| `port` | `10300` | Whisper is usually on 10300 |
+| `model` | not set | One of the server's models, when it has more than one. Not set: the server's own choice |
+| `timeout` | `30` | Seconds to wait for an answer |
+
+For example, a server on another machine:
+
+```json
+{
+  "stt": {
+    "module": "ovos-stt-plugin-wyoming",
+    "ovos-stt-plugin-wyoming": {
+      "host": "192.168.1.10"
+    }
+  }
+}
+```
+
+`module` is what makes OpenVoiceOS use the plugin. If `mycroft.conf` already has an `stt` part,
+change it there. Restart OpenVoiceOS afterwards.
 
 ## Questions and ideas
 
